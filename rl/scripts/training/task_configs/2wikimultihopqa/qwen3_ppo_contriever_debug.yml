@@ -1,0 +1,70 @@
+tokenizer:
+  model_name: /data2/fyb/qwen3-finetuned-v3
+  padding_side: left
+  truncation_side: left
+  pad_token_as_eos_token: True
+
+reward_fn:
+  id: exact_match 
+  args:
+    think: True
+
+
+retrieval_reward_fn:
+  id: cosine_similarity_with_penalty
+
+datapool:
+  id: 2wikimultihopqa
+  args:
+    prompt_prefix: "You will be presented with a question. If you know the answer, please respond directly. If you don't know the answer, use the provided retriever to find the necessary information and then answer the question based on your observation.\n\nQuestion: "
+    prompt_suffix: "\n\nPlease format your output as follows:\n\n1. If you choose to answer the question directly, please use: \"[Answer] YOUR_ANSWER\"\n2. If you choose to use the provided retriever, please use: \"[Search] YOUR_SEARCH_QUERY\"\n\nPlease output:\n" 
+    ifdebug: False
+
+env:
+  n_envs: 10
+  args:
+    max_prompt_length: 2048
+    max_episode_length: 512
+    terminate_on_eos: True
+    prompt_truncation_side: "left"
+    retrieval_cost: -0.2
+    retrieval_engine: "contriever"
+    search_num: 4
+
+alg:
+  id: ppo
+  model_type: causal 
+  args: 
+    n_steps: 512 # 256 # 32
+    batch_size: 2 # 
+    gradient_accumulation_steps: 64
+    verbose: 1
+    learning_rate: 0.000002
+    n_epochs: 2 # 4 # 2
+    ent_coef: 0.0
+  kl_div:
+    coeff: 0.001
+    target_kl: 0.2
+  policy:
+    id: causal_lm_actor_critic_policy
+    args:
+      model_name: /data2/fyb/qwen3-finetuned-v3
+      apply_model_parallel: True
+      prompt_truncation_side: "left"
+      # generation_kwargs:
+      #   do_sample: True
+      #   top_k: 50
+
+train_evaluation:
+  eval_batch_size: 16
+  n_iters: 50 # 50
+  eval_every: 3 # 10
+  save_every: 3 # 10
+  metrics:
+    - id: exact_match # rouge
+      args:
+        use_single_ref: False
+
+  generation_kwargs:
+    num_beams: 4
+
