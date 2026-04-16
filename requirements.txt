@@ -1,0 +1,62 @@
+# ARF-RAG project dependencies.
+# Python 3.8 is recommended for the legacy RL4LMs / gym stack.
+#
+# For GPU training, install the torch wheel that matches your CUDA driver if
+# the default PyPI wheel is not suitable.
+
+# Build/runtime helpers
+setuptools==57.5.0
+wheel
+packaging
+importlib-metadata<5.0
+
+# Core ML stack
+torch==2.1.2
+transformers>=4.35.0
+datasets>=2.5.1
+accelerate
+peft
+trl
+unsloth
+bitsandbytes
+safetensors
+sentencepiece
+protobuf<4
+
+# Data processing and metrics
+numpy<2
+pandas>=1.3.5
+scikit-learn
+evaluate
+nltk>=3.7
+spacy>=3.0.6
+jsonlines>=3.0.0
+rouge==1.0.1
+rouge-score>=0.0.4
+sacrebleu>=2.2.0
+absl-py
+six
+gem-metrics @ git+https://github.com/GEM-benchmark/GEM-metrics.git@431a8174bd6b3637e8d6118bfad2983e39e99733
+regex
+sentence-transformers
+
+# RL4LMs / reinforcement learning
+gym==0.21.0
+stable-baselines3==1.5.1a5
+rich>=12.0.0
+wandb>=0.12.15
+
+# Retrieval and serving
+Flask
+requests
+faiss-cpu
+
+# Search helper used by rl4lms.envs.text_generation.bing_search
+langchain
+langchain-community
+PyYAML
+loguru
+
+# Optional SummaC dependencies. Install only if you use SummaCConv.
+# allennlp
+# allennlp-models
