@@ -2,8 +2,7 @@
 <h1 align="center">ARF-RAG:Towards Adaptive and Retriever-friendly Retrieval-augmented Generation via Reinforcement Learning </h1>
 
 
-This repo includes the original implementation of ARF-RAG, a novel retrieval-augmented generation framework that enables a single LLM to perform adaptive retrieval with retriever-friendly query generation through reinforcement learning. The codebase is built upon the [SmartRAG](https://github.com/gaojingsheng/SmartRAG) framework.
-
+This repo includes the original implementation of ARF-RAG, a novel retrieval-augmented generation framework that enables a single LLM to perform adaptive retrieval with retriever-friendly query generation through reinforcement learning. 
 ## Local Enviroment Installation
 ```
 git clone https://github.com/bobbyfyb/ARF-RAG.git
@@ -102,7 +101,7 @@ python evaluate_retrieval_qwen.py --base_model_path your_sft_model_path --checkp
 
 ### Acknowledgement
 
-Many thanks to
+This repository is built upon the following publicly available codebases:
 
 [SmartRAG](https://github.com/gaojingsheng/SmartRAG): Jointly Learn RAG-Related Tasks From the Environment Feedback
 
