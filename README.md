@@ -107,3 +107,25 @@ This repository is built upon the following publicly available codebases:
 
 [LeReT](https://github.com/sher222/LeReT): LeReT: Learning to Retrieve by Trying
 
+## Citation
+
+If you find ARF-RAG useful in your research, please cite our paper:
+
+```bibtex
+@inproceedings{arfrag2026,
+  author = {Fang, Yubo and Yu, Hai-Tao and Joho, Hideo and Fujita, Sumio},
+  title = {Towards Adaptive and Retriever-friendly Retrieval-augmented Generation via Reinforcement Learning},
+  year = {2026},
+  isbn = {9798400726002},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/3805713.3820432},
+  doi = {10.1145/3805713.3820432},
+  booktitle = {Proceedings of the 2026 International ACM SIGIR Conference on Innovative Concepts and Theories in Information Retrieval (ICTIR)},
+  pages = {82--93},
+  numpages = {12},
+  keywords = {retrieval-augmented generation, role-unified llm, reinforcement learning},
+  location = {Australia},
+  series = {ICTIR '26}
+}
+```
